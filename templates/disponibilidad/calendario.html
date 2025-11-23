@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Calendario de Disponibilidad - SIGRES{% endblock %}
+
+{% block page_title %}Calendario de Salas Disponibles{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Filtrar Salas
+            </div>
+            <div class="card-body">
+                <form method="get" action="{% url 'disponibilidad:calendario' %}">
+                    <div class="row">
+                        <div class="col-3">
+                            <label>Edificio:</label>
+                            <select name="edificio" class="form-control">
+                                <option value="">Todos</option>
+                                {% for edificio in edificios %}
+                                <option value="{{ edificio.id }}">{{ edificio }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-3">
+                            <label>Tipo:</label>
+                            <select name="tipo" class="form-control">
+                                <option value="">Todos</option>
+                                {% for tipo in tipos %}
+                                <option value="{{ tipo.id }}">{{ tipo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-3">
+                            <label>Capacidad mínima:</label>
+                            <input type="number" name="capacidad" class="form-control" min="1" placeholder="Ej: 20">
+                        </div>
+
+                        <div class="col-3">
+                            <button type="submit" class="btn" style="margin-top: 25px; width: 100%;">Filtrar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Salas Disponibles ({{ salas.count }})
+            </div>
+            <div class="card-body">
+                {% if salas %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Edificio</th>
+                            <th>Tipo</th>
+                            <th>Capacidad</th>
+                            <th>Equipamiento</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sala in salas %}
+                        <tr>
+                            <td><strong>{{ sala.codigo }}</strong></td>
+                            <td>{{ sala.nombre }}</td>
+                            <td>{{ sala.edificio }}</td>
+                            <td>{{ sala.tipo }}</td>
+                            <td>{{ sala.capacidad }} personas</td>
+                            <td>{{ sala.get_equipamiento_list|truncatewords:3 }}</td>
+                            <td>
+                                <a href="{% url 'disponibilidad:detalle_sala' sala.id %}" class="btn"
+                                    style="padding: 5px 10px;">Ver Detalles</a>
+                                <a href="{% url 'reservas:crear' %}?sala={{ sala.id }}" class="btn"
+                                    style="padding: 5px 10px; background-color: var(--acento-principal);">Reservar</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="alert alert-info">
+                    <p>No hay salas disponibles con los filtros seleccionados.</p>
+                    <a href="{% url 'disponibilidad:calendario' %}" class="btn">Limpiar Filtros</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'autenticacion:dashboard' %}" class="btn">Volver al Dashboard</a>
+</div>
+{% endblock %}

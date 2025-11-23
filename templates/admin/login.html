@@ -1,0 +1,39 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+  <div class="admin-login-brand">
+    <img src="{% static 'images/logo_campus_virtual_198x51.png' %}" alt="Campus Virtual" class="admin-login-logo admin-login-logo--campus" />
+    <img src="{% static 'images/universidad-cooperativa-colombia_small.png' %}" alt="Universidad Cooperativa de Colombia" class="admin-login-logo admin-login-logo--ucc" />
+  </div>
+
+  <form action="{% url 'admin:login' %}" method="post" id="login-form">{% csrf_token %}
+    {% if form.errors and not form.non_field_errors %}
+      <p class="errornote">{% trans 'Por favor corrige los errores debajo.' %}</p>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      {% for error in form.non_field_errors %}
+        <p class="errornote">{{ error }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <div class="form-row">
+      {{ form.username.label_tag }}
+      {{ form.username }}
+    </div>
+    <div class="form-row">
+      {{ form.password.label_tag }}
+      {{ form.password }}
+    </div>
+
+    <div class="submit-row">
+      <input type="submit" value="{% trans 'Iniciar sesión' %}">
+    </div>
+
+    <input type="hidden" name="next" value="{{ next }}">
+  </form>
+</div>
+{% endblock %}
+

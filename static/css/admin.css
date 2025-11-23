@@ -1,0 +1,18 @@
+:root { --adm-bg:#132740; --adm-primary:#00ACC9; --adm-success:#80BA27; --adm-text:#5F5E5E; }
+#header { background: var(--adm-bg); }
+#header a, #header #site-name a { color:#fff; text-decoration:none; }
+#site-name { font-weight:600; font-size:16px; display:flex; align-items:center; gap:8px; }
+.login #content-main { max-width:520px; margin:64px auto; background:#1c1f21; padding:28px; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.25); }
+.admin-login-brand { display:flex; align-items:center; justify-content:flex-start; gap:16px; margin:-10px -10px 18px; padding:4px 10px; }
+.admin-login-logo { height:40px; width:auto; display:block; }
+.admin-login-logo--campus { height:50px; }
+.admin-login-logo--ucc { height:60px; margin-left:auto; }
+.login #content-main .form-row { margin-bottom:16px; position:relative; }
+.login #content-main input { width:100%; padding:10px 12px; border:1px solid #2c3236; border-radius:6px; background:#0f1214; color:#fff; font-size:16px; height:42px; }
+.login #content-main label { color:#e4e6e7; margin-bottom:6px; display:block; font-size:14px; font-weight:600; }
+.login .submit-row { text-align:center; margin-top:20px; }
+.login .submit-row input { background:var(--adm-primary); border:none; padding:10px 18px; border-radius:6px; color:#fff; cursor:pointer; width:100%; font-size:16px; height:42px; }
+.login .submit-row input:hover { background:var(--adm-success); }
+.login #content { padding-bottom:40px; }
+.login #content-main .password-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:#2c3236; border-radius:6px; padding:6px; }
+.module caption { background:var(--adm-primary); color:#fff; }

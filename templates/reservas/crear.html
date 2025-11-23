@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Crear Reserva - SIGRES{% endblock %}
+
+{% block page_title %}Nueva Reserva{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--acento-principal); color: white;">
+                <h2 style="margin: 0; color: white;">Formulario de Reserva</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'reservas:crear' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="sala">Sala: *</label>
+                        <select name="sala" id="sala" required style="width: 100%; padding: 10px;">
+                            <option value="">Seleccione una sala</option>
+                            {% for sala in salas %}
+                            <option value="{{ sala.id }}" {% if sala_seleccionada_id == sala.id %}selected{% endif %}>
+                                {{ sala.codigo }} - {{ sala.nombre }} ({{ sala.edificio }}) - Cap: {{ sala.capacidad }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <small>Salas disponibles para reservar</small>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <label for="fecha">Fecha: *</label>
+                            <input type="date" name="fecha" id="fecha" required min="{{ hoy }}" max="{{ max_fecha }}"
+                                style="width: 100%; padding: 10px;">
+                            <small>Puedes reservar hasta 7 días en adelante</small>
+                        </div>
+
+                        <div class="col-3">
+                            <label for="hora_inicio">Hora Inicio: *</label>
+                            <input type="time" name="hora_inicio" id="hora_inicio" required min="06:00" max="22:00" step="900"
+                                style="width: 100%; padding: 10px;">
+                            <small>06:00 - 22:00</small>
+                        </div>
+
+                        <div class="col-3">
+                            <label for="hora_fin">Hora Fin: *</label>
+                            <input type="time" name="hora_fin" id="hora_fin" required min="06:00" max="22:00" step="900"
+                                style="width: 100%; padding: 10px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="proposito">Propósito: * (máx 120 caracteres)</label>
+                        <input type="text" name="proposito" id="proposito" required maxlength="120"
+                            placeholder="Ej: Estudio grupal de matemáticas" style="width: 100%; padding: 10px;">
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="num_personas">Número de Personas: *</label>
+                        <input type="number" name="num_personas" id="num_personas" required min="1" placeholder="Ej: 5"
+                            style="width: 100%; padding: 10px;">
+                        <small>Debe ser menor o igual a la capacidad de la sala</small>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="recursos_solicitados">Recursos Adicionales (opcional):</label>
+                        <textarea name="recursos_solicitados" id="recursos_solicitados" rows="3"
+                            placeholder="Ej: Necesito proyector y conexión HDMI"
+                            style="width: 100%; padding: 10px;"></textarea>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <h4>Reglas de Reserva:</h4>
+                        <ul>
+                            <li>Debes reservar con al menos 30 minutos de anticipación</li>
+                            <li>Puedes reservar hasta 7 días por adelantado</li>
+                            <li>Horario del campus: 06:00 - 22:00</li>
+                            <li>El número de personas no puede exceder la capacidad</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button type="submit" class="btn" style="padding: 12px 40px;">Crear Reserva</button>
+                        <a href="{% url 'autenticacion:dashboard' %}" class="btn"
+                            style="background-color: var(--texto-secundario); padding: 12px 40px;">Volver al Dashboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

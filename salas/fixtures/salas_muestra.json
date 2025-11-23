@@ -1,0 +1,215 @@
+[
+    {
+        "model": "salas.edificio",
+        "pk": 1,
+        "fields": {
+            "nombre": "Edificio Central",
+            "codigo": "A",
+            "direccion": "Calle 1 #1-1",
+            "descripcion": "Edificio principal del campus",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.edificio",
+        "pk": 2,
+        "fields": {
+            "nombre": "Edificio de Ingenier\u00edas",
+            "codigo": "B",
+            "direccion": "Calle 2 #2-2",
+            "descripcion": "Edificio de facultades de ingenier\u00eda",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.edificio",
+        "pk": 3,
+        "fields": {
+            "nombre": "Edificio de Laboratorios",
+            "codigo": "C1",
+            "direccion": "Calle 3  #3-3",
+            "descripcion": "Edificio especializado en laboratorios",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.tiposala",
+        "pk": 1,
+        "fields": {
+            "nombre": "ESTUDIO",
+            "requiere_autorizacion_especial": false,
+            "descripcion": "Sala para estudio individual o grupal"
+        }
+    },
+    {
+        "model": "salas.tiposala",
+        "pk": 2,
+        "fields": {
+            "nombre": "LABORATORIO",
+            "requiere_autorizacion_especial": true,
+            "descripcion": "Laboratorio especializado con equipamiento t\u00e9cnico"
+        }
+    },
+    {
+        "model": "salas.tiposala",
+        "pk": 3,
+        "fields": {
+            "nombre": "AUDITORIO",
+            "requiere_autorizacion_especial": false,
+            "descripcion": "Auditorio para eventos y conferencias"
+        }
+    },
+    {
+        "model": "salas.tiposala",
+        "pk": 4,
+        "fields": {
+            "nombre": "COMPUTO",
+            "requiere_autorizacion_especial": false,
+            "descripcion": "Sala con computadores disponibles"
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 1,
+        "fields": {
+            "nombre": "Proyector",
+            "descripcion": "Proyector HD con conectividad HDMI",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 2,
+        "fields": {
+            "nombre": "Tablero Digital",
+            "descripcion": "Tablero interactivo digital",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 3,
+        "fields": {
+            "nombre": "Sistema de Audio",
+            "descripcion": "Equipo de sonido profesional",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 4,
+        "fields": {
+            "nombre": "Computadores",
+            "descripcion": "Computadores de escritorio disponibles",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 5,
+        "fields": {
+            "nombre": "Wi-Fi",
+            "descripcion": "Conexi\u00f3n inal\u00e1mbrica a internet",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.equipamiento",
+        "pk": 6,
+        "fields": {
+            "nombre": "Aire Acondicionado",
+            "descripcion": "Sistema de climatizaci\u00f3n",
+            "activo": true
+        }
+    },
+    {
+        "model": "salas.sala",
+        "pk": 1,
+        "fields": {
+            "nombre": "101",
+            "codigo": "A-101",
+            "edificio": 1,
+            "piso": "1",
+            "tipo": 1,
+            "capacidad": 20,
+            "estado": "DISPONIBLE",
+            "descripcion": "Sala de estudio peque\u00f1a",
+            "motivo_estado": "",
+            "notas": "",
+            "activa": true,
+            "creada_por": null
+        }
+    },
+    {
+        "model": "salas.sala",
+        "pk": 2,
+        "fields": {
+            "nombre": "102",
+            "codigo": "A-102",
+            "edificio": 1,
+            "piso": "1",
+            "tipo": 1,
+            "capacidad": 30,
+            "estado": "DISPONIBLE",
+            "descripcion": "Sala de estudio mediana",
+            "motivo_estado": "",
+            "notas": "",
+            "activa": true,
+            "creada_por": null
+        }
+    },
+    {
+        "model": "salas.sala",
+        "pk": 3,
+        "fields": {
+            "nombre": "201",
+            "codigo": "B-201",
+            "edificio": 2,
+            "piso": "2",
+            "tipo": 4,
+            "capacidad": 40,
+            "estado": "DISPONIBLE",
+            "descripcion": "Sala de c\u00f3mputo con 40 estaciones",
+            "motivo_estado": "",
+            "notas": "",
+            "activa": true,
+            "creada_por": null
+        }
+    },
+    {
+        "model": "salas.sala",
+        "pk": 4,
+        "fields": {
+            "nombre": "Lab-01",
+            "codigo": "C1-LAB01",
+            "edificio": 3,
+            "piso": "1",
+            "tipo": 2,
+            "capacidad": 25,
+            "estado": "DISPONIBLE",
+            "descripcion": "Laboratorio de f\u00edsica",
+            "motivo_estado": "",
+            "notas": "",
+            "activa": true,
+            "creada_por": null
+        }
+    },
+    {
+        "model": "salas.sala",
+        "pk": 5,
+        "fields": {
+            "nombre": "Auditorio Principal",
+            "codigo": "A-AUD",
+            "edificio": 1,
+            "piso": "3",
+            "tipo": 3,
+            "capacidad": 200,
+            "estado": "DISPONIBLE",
+            "descripcion": "Auditorio principal con capacidad para 200 personas",
+            "motivo_estado": "",
+            "notas": "",
+            "activa": true,
+            "creada_por": null
+        }
+    }
+]

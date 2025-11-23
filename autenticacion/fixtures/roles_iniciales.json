@@ -1,0 +1,26 @@
+[
+    {
+        "model": "autenticacion.rol",
+        "pk": 1,
+        "fields": {
+            "nombre": "ESTUDIANTE",
+            "descripcion": "Rol de estudiante con permisos b\u00e1sicos para reservar salas de estudio. Puede crear, modificar y cancelar sus propias reservas individuales."
+        }
+    },
+    {
+        "model": "autenticacion.rol",
+        "pk": 2,
+        "fields": {
+            "nombre": "PROFESOR",
+            "descripcion": "Rol de profesor con permisos extendidos. Puede reservar laboratorios y crear reservas m\u00faltiples para sus clases. Incluye todos los permisos de estudiante."
+        }
+    },
+    {
+        "model": "autenticacion.rol",
+        "pk": 3,
+        "fields": {
+            "nombre": "ADMINISTRADOR",
+            "descripcion": "Rol de administrador con acceso completo al sistema. Puede gestionar usuarios, salas, ver reportes, configurar el sistema y acceder a todas las funcionalidades."
+        }
+    }
+]

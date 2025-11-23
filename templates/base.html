@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}SIGRES{% endblock %} - Universidad Cooperativa de Colombia</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="{% block meta_description %}Sistema Integrado de Gesti\u00f3n de Reservas de Salas - Universidad Cooperativa de Colombia{% endblock %}">
+    <meta name="keywords" content="reservas, salas, universidad, UCC, gesti\u00f3n de espacios">
+    <meta name="author" content="Universidad Cooperativa de Colombia">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    {% block header %}
+    <div class="dashboard-header">
+      <div class="dashboard-header__top">
+        <div class="container">
+          <div class="dashboard-header__logo">
+            <a href="/">
+              {% block brand_logo_images %}
+              <img src="{% static 'images/logo_ucc_2018(CURVAS)-01.png' %}" alt="Universidad Cooperativa de Colombia" class="brand-logo brand-logo-dark" />
+              <img src="{% static 'images/logo_ucc_2018(CURVAS)-01.png' %}" alt="Universidad Cooperativa de Colombia" class="brand-logo brand-logo-light" />
+              {% endblock %}
+            </a>
+          </div>
+          {% if user.is_authenticated %}
+          <div class="dashboard-user">
+            <span class="avatar">{{ user.get_full_name|default:user.username|slice:":2"|upper }}</span>
+            <span class="name">{{ user.get_full_name }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="dashboard-header__nav">
+        <div class="container" role="navigation" aria-label="Menú principal">
+          <div class="menu">
+            {% if user.is_authenticated %}
+              {% if user.is_staff or user.is_superuser %}
+                <div class="menu-item"><a href="{% url 'dashboard:admin_salas' %}">Salas</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_autenticacion' %}">Autenticación y autorización</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_perfiles' %}">Perfiles</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_roles' %}">Roles</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_auditorias' %}">Auditorías</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_usuarios' %}">Usuarios</a></div>
+                <div class="menu-item"><a href="{% url 'dashboard:admin_reservas' %}">Reservas</a></div>
+                <div class="menu-item menu-item--right"><a href="{% url 'autenticacion:logout' %}">Cerrar sesión</a></div>
+              {% else %}
+                <div class="menu-item"><a href="{% url 'disponibilidad:calendario' %}">Calendario</a></div>
+                <div class="menu-item"><a href="{% url 'reservas:mis_reservas' %}">Mis reservas</a></div>
+                <div class="menu-item"><a href="{% url 'reservas:crear' %}">Nueva reserva</a></div>
+                <div class="menu-item menu-item--right"><a href="{% url 'autenticacion:logout' %}">Cerrar sesión</a></div>
+              {% endif %}
+            {% else %}
+              <div class="menu-item"><a href="{% url 'disponibilidad:calendario' %}">Calendario</a></div>
+              <div class="menu-item"><a href="{% url 'reservas:mis_reservas' %}">Mis reservas</a></div>
+              <div class="menu-item"><a href="{% url 'reservas:crear' %}">Nueva reserva</a></div>
+              <div class="menu-item menu-item--right"><a href="{% url 'autenticacion:login' %}">Iniciar sesión</a></div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endblock %}
+
+    <!-- Mensajes de alerta -->
+    {% block messages %}
+      {% if messages %}
+      <div class="container">
+          {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}" role="alert" data-autoclose="true">
+              {{ message }}
+          </div>
+          {% endfor %}
+      </div>
+      {% endif %}
+    {% endblock %}
+
+    <!-- Contenido Principal -->
+    <main class="container" role="main" id="main-content">
+        {% block breadcrumbs %}{% endblock %}
+
+        <h1>{% block page_title %}{% endblock %}</h1>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>© 2025 Universidad Cooperativa de Colombia</p>
+            <p>(SIGRES) — Sistema Integrado de Gestión de Reservas de Salas</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/app.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gestión de Salas{% endblock %}
+{% block page_title %}Salas{% endblock %}
+{% block header %}
+<div class="dashboard-header">
+  <div class="dashboard-header__top">
+    <div class="container">
+      <div class="dashboard-header__logo">
+        <a href="/">
+          <img src="{% static 'images/logo_ucc_2018(CURVAS)-01.png' %}" alt="Universidad Cooperativa de Colombia">
+        </a>
+      </div>
+      <div class="dashboard-user">
+        <span class="avatar">{{ user.get_full_name|default:user.username|slice:":2"|upper }}</span>
+        <span class="name">{{ user.get_full_name }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-header__nav">
+    <div class="container" role="navigation" aria-label="Menú administrador">
+      <div class="menu">
+        <div class="menu-item"><a href="{% url 'dashboard:admin_salas' %}">Salas</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_autenticacion' %}">Autenticación y autorización</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_perfiles' %}">Perfiles</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_roles' %}">Roles</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_auditorias' %}">Auditorías</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_usuarios' %}">Usuarios</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_reservas' %}">Reservas</a></div>
+        <div class="menu-item"><a href="{% url 'dashboard:admin_penalizaciones' %}">Penalizaciones</a></div>
+        <div class="menu-item menu-item--right"><a href="{% url 'autenticacion:logout' %}">Cerrar sesión</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-3">
+  <a href="{% url 'autenticacion:dashboard' %}" class="btn btn-secondary">Volver al Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">Listado</div>
+      <div class="card-body">
+        <table class="table">
+          <thead><tr><th>Código</th><th>Nombre</th><th>Edificio</th><th>Tipo</th><th>Capacidad</th><th>Estado</th></tr></thead>
+          <tbody>
+            {% for s in salas %}
+              <tr>
+                <td>{{ s.codigo }}</td>
+                <td>{{ s.nombre }}</td>
+                <td>{{ s.edificio }}</td>
+                <td>{{ s.tipo }}</td>
+                <td>{{ s.capacidad }}</td>
+                <td>{{ s.get_estado_display }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ sala }} - Disponibilidad{% endblock %}
+
+{% block page_title %}{{ sala.get_nombre_completo }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--institucional); color: white;">
+                <h2 style="margin: 0; color: white;">Información de la Sala</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <p><strong>Código:</strong> {{ sala.codigo }}</p>
+                        <p><strong>Edificio:</strong> {{ sala.edificio }}</p>
+                        <p><strong>Piso:</strong> {{ sala.piso }}</p>
+                        <p><strong>Tipo:</strong> {{ sala.tipo }}</p>
+                        <p><strong>Capacidad:</strong> {{ sala.capacidad }} personas</p>
+                    </div>
+                    <div class="col-6">
+                        <p><strong>Estado:</strong> {{ sala.get_estado_display }}</p>
+                        <p><strong>Equipamiento:</strong></p>
+                        <ul>
+                            {% for equip in sala.equipamiento.all %}
+                            <li>{{ equip.nombre }}</li>
+                            {% empty %}
+                            <li>Sin equipamiento especial</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                {% if sala.descripcion %}
+                <div class="mt-3">
+                    <strong>Descripción:</strong>
+                    <p>{{ sala.descripcion }}</p>
+                </div>
+                {% endif %}
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'reservas:crear' %}?sala={{ sala.id }}" class="btn">Reservar Esta Sala</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Disponibilidad - Próximos 7 Días
+            </div>
+            <div class="card-body">
+                {% for item in calendario_semanal %}
+                <h4>{{ item.fecha|date:"l, d \d\e F" }}</h4>
+                {% if item.reservas %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Hora Inicio</th>
+                            <th>Hora Fin</th>
+                            <th>Estado</th>
+                            <th>Reservado por</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reserva in item.reservas %}
+                        <tr>
+                            <td>{{ reserva.hora_inicio }}</td>
+                            <td>{{ reserva.hora_fin }}</td>
+                            <td>{{ reserva.get_estado_display }}</td>
+                            <td>{{ reserva.usuario.get_full_name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="alert alert-success">
+                    ✓ Sin reservas - Completamente disponible
+                </div>
+                {% endif %}
+                <hr>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'disponibilidad:calendario' %}" class="btn">Volver al Calendario</a>
+    <a href="{% url 'autenticacion:dashboard' %}" class="btn" style="background-color: var(--texto-secundario);">Volver
+        al Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión - SIGRES{% endblock %}
+
+{% block body_class %}login-page{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block messages %}{% endblock %}
+
+{% block page_title %}{% endblock %}
+
+{% block content %}
+<div class="login-hero">
+  <div class="login-panel">
+    <div class="login-brand">
+      <img src="{% static 'images/logo_campus_virtual_198x51.png' %}" alt="Campus Virtual" class="login-logo login-logo--campus" />
+      <img src="{% static 'images/universidad-cooperativa-colombia_small.png' %}" alt="Universidad Cooperativa de Colombia" class="login-logo login-logo--ucc" />
+    </div>
+    <div class="login-body">
+    <h2 class="login-title">Login</h2>
+    <form method="post" action="{% url 'autenticacion:login' %}" class="login-form">
+      {% csrf_token %}
+      {% if request.GET.next %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}" />
+      {% endif %}
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" required autofocus class="form-control" />
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required class="form-control" />
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn btn-block">Login</button>
+      </div>
+    </form>
+    <div class="login-help">
+      <a href="#">¿Olvidó su contraseña?</a>
+    </div>
+    <div class="login-panel-footer">
+      <p>© 2025 Universidad Cooperativa de Colombia</p>
+      <p>SIGRES v1.0 — Sistema Integrado de Gestión de Reservas de Salas</p>
+    </div>
+    </div>
+  </div>
+  {% if messages %}
+    <div class="alerts-login-below" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert--login">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
